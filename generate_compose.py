@@ -48,6 +48,22 @@ def fetch_agent_info(agentbeats_id: str) -> dict:
         sys.exit(1)
 
 
+def fetch_image_from_amber_manifest(manifest_url: str, name: str) -> str:
+    """Fetch a registered AgentBeats Amber manifest and extract program.image."""
+    try:
+        response = requests.get(manifest_url, timeout=30)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        print(f"Error: Failed to fetch Amber manifest for {name}: {e}")
+        sys.exit(1)
+
+    match = re.search(r'\bimage\s*:\s*["\']([^"\']+)["\']', response.text)
+    if not match:
+        print(f"Error: Amber manifest for {name} does not declare program.image")
+        sys.exit(1)
+    return match.group(1)
+
+
 COMPOSE_PATH = "docker-compose.yml"
 A2A_SCENARIO_PATH = "a2a-scenario.toml"
 ENV_PATH = ".env.example"
@@ -130,7 +146,11 @@ def resolve_image(agent: dict, name: str) -> None:
         print(f"Using {name} image: {agent['image']}")
     elif has_id:
         info = fetch_agent_info(agent["agentbeats_id"])
-        agent["image"] = info["docker_image"]
+        agent["image"] = info.get("docker_image")
+        if not agent["image"] and info.get("amber_manifest_url"):
+            agent["image"] = fetch_image_from_amber_manifest(
+                info["amber_manifest_url"], name
+            )
         print(f"Resolved {name} image: {agent['image']}")
     else:
         print(f"Error: {name} must have either 'image' or 'agentbeats_id' field")
