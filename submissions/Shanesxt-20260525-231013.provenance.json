@@ -1,0 +1,17 @@
+{
+  "image_digests": {
+    "green-agent": "ghcr.io/car-bench/car-bench-agentbeats-car-bench-evaluator@sha256:909538a653fcf7c21086fcad9985ef15e555e34cc8f5f382a9e507ff303d2a96",
+    "agent": "ghcr.io/shanesxt/car-bench-track-1-agent-under-test@sha256:30772e00aae14cbc0ace915ebe380a3bd26fd8f9762e33ac396a5f41e54371fd",
+    "agentbeats-client": "ghcr.io/agentbeats/agentbeats-client@sha256:13dfe3ef4e583a80e7ce2fe3becd0ce3b879841368a7f4fa40b6ebbabeeb014e"
+  },
+  "timestamp": "2026-05-25T23:10:13Z",
+  "github_actions": {
+    "run_url": "https://github.com/Shanesxt/car-bench-leaderboard-agentbeats/actions/runs/26412472003",
+    "run_logs_url": "https://api.github.com/repos/Shanesxt/car-bench-leaderboard-agentbeats/actions/runs/26412472003/logs",
+    "ref": "refs/heads/main",
+    "sha": "e015727f705bec6df0fafdb58820fe646446b0a8",
+    "repository_url": "https://github.com/Shanesxt/car-bench-leaderboard-agentbeats",
+    "workflow_ref": "Shanesxt/car-bench-leaderboard-agentbeats/.github/workflows/run-scenario.yml@refs/heads/main",
+    "workflow_sha": "e015727f705bec6df0fafdb58820fe646446b0a8"
+  }
+}
